@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فضايح الستريمرز</title>
+    <title>Made by : 7amza4Real </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 20px;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .admin-toggle {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-toggle:hover {
+            background: rgba(78, 205, 196, 0.3);
+            border-color: #4ecdc4;
+            transform: translateY(-2px);
+        }
+
+        .admin-toggle.active {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-color: transparent;
+        }
+
+        .admin-controls {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            animation: slideIn 0.3s ease;
+        }
+
+        .admin-mode .admin-controls {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(-5px);
+        }
+
+        .control-btn.danger {
+            background: rgba(255,0,0,0.2);
+            border: 1px solid rgba(255,0,0,0.3);
+        }
+
+        .control-btn.danger:hover {
+            background: rgba(255,0,0,0.4);
+            border-color: #ff0000;
+        }
+
+        .control-btn.warning {
+            background: rgba(255,165,0,0.2);
+            border: 1px solid rgba(255,165,0,0.3);
+        }
+
+        .control-btn.warning:hover {
+            background: rgba(255,165,0,0.4);
+            border-color: #ffa500;
+        }
+
+        /* Search */
+        .search-box {
+            margin-bottom: 30px;
+            position: relative;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 1.1em;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .search-box input::placeholder {
+            color: rgb(255, 255, 255);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: none;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .admin-mode .stats-bar {
+            display: flex;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.05);
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4ecdc4;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: rgb(255, 255, 255);
+        }
+
+        /* Streamers Grid */
+        .streamers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 100px;
+        }
+
+        .streamer-card {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .streamer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: rgba(78, 205, 196, 0.5);
+        }
+
+        .streamer-cover {
+            height: 200px;
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .streamer-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .streamer-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid #1a1a2e;
+            position: absolute;
+            bottom: -40px;
+            right: 20px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .streamer-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .streamer-info {
+            padding: 50px 20px 20px;
+        }
+
+        .streamer-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .streamer-platform {
+            color: #4ecdc4;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .image-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        /* Admin Badges & Controls on Cards */
+        .admin-badge-card {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: bold;
+            display: none;
+        }
+
+        .admin-mode .admin-badge-card {
+            display: block;
+        }
+
+        .delete-streamer-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,0,0,0.8);
+            color: #fff;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .delete-streamer-btn:hover {
+            background: #ff0000;
+            transform: scale(1.1);
+        }
+
+        .admin-mode .delete-streamer-btn {
+            display: flex;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .modal-title {
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .modal-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #4ecdc4;
+        }
+
+        .close-modal {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            font-size: 1.5em;
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-content {
+            padding: 30px;
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Admin Actions Bar in Modal */
+        .admin-actions-bar {
+            display: none;
+            background: linear-gradient(90deg, rgba(255,0,0,0.1), rgba(255,100,0,0.1));
+            border: 1px solid rgba(255,0,0,0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .admin-mode .admin-actions-bar {
+            display: block;
+        }
+
+        .delete-folder-btn {
+            background: linear-gradient(45deg, #ff0000, #ff4444);
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(255,0,0,0.3);
+        }
+
+        .delete-folder-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(255,0,0,0.5);
+        }
+
+        .folder-warning {
+            color: #ff6b6b;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        /* Upload Area - Admin Only */
+        .upload-area {
+            border: 3px dashed rgba(78, 205, 196, 0.5);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 40px;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: rgba(78, 205, 196, 0.05);
+            display: none;
+        }
+
+        .admin-mode .upload-area {
+            display: block;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            background: rgba(78, 205, 196, 0.1);
+            border-color: #4ecdc4;
+            transform: scale(1.02);
+        }
+
+        .upload-area h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #4ecdc4;
+        }
+
+        .upload-area p {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .viewer-notice {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .admin-mode .viewer-notice {
+            display: none;
+        }
+
+        /* Images Grid */
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .image-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .image-item:hover {
+            transform: scale(1.03);
+            border-color: #4ecdc4;
+            z-index: 10;
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-actions {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%, rgba(0,0,0,0.5) 100%);
+            opacity: 0;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 15px;
+        }
+
+        .image-item:hover .image-actions {
+            opacity: 1;
+        }
+
+        .image-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .image-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        .image-btn.delete {
+            background: rgba(255,0,0,0.6);
+            display: none;
+        }
+
+        .admin-mode .image-btn.delete {
+            display: flex;
+        }
+
+        .image-btn.delete:hover {
+            background: rgba(255,0,0,0.8);
+        }
+
+        .image-info {
+            color: #fff;
+            font-size: 0.9em;
+            text-align: center;
+        }
+
+        /* Add Button - Admin Only */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            color: #fff;
+            font-size: 2em;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+        }
+
+        .admin-mode .fab {
+            display: flex;
+        }
+
+        /* Forms */
+        .form-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-modal.active {
+            display: flex;
+        }
+
+        .form-container {
+            background: #1a1a2e;
+            padding: 40px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .form-container h2 {
+            margin-bottom: 30px;
+            text-align: center;
+            color: #4ecdc4;
+            font-size: 1.8em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95em;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ff0000, #ff6b6b);
+            color: #fff;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Login Modal */
+        .login-modal .form-container {
+            text-align: center;
+        }
+
+        .login-modal input {
+            text-align: center;
+            letter-spacing: 5px;
+            font-size: 1.2em !important;
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            margin-top: 15px;
+            font-size: 0.9em;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .error-msg.show {
+            opacity: 1;
+        }
+
+        /* Delete Confirmations */
+        .delete-confirm-modal .form-container {
+            border: 2px solid rgba(255,0,0,0.3);
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d132c 100%);
+        }
+
+        .delete-confirm-modal h2 {
+            color: #ff6b6b !important;
+        }
+
+        .warning-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .danger-text {
+            color: #ff6b6b;
+            font-size: 1.1em;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255,0,0,0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(255,0,0,0.2);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.98);
+            z-index: 5000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            font-size: 2.5em;
+            cursor: pointer;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: rgba(255,255,255,0.5);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state-icon {
+            font-size: 5em;
+            margin-bottom: 25px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f0f23;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff6b6b, #4ecdc4);
+            border-radius: 6px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .streamer-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-panel {
+                top: 10px;
+                left: 10px;
+            }
+            
+            .admin-controls {
+                position: fixed;
+                left: 10px;
+                top: 70px;
+                width: calc(100% - 20px);
+                max-width: 300px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .stats-bar {
+                gap: 15px;
+            }
+            
+            .stat-item {
+                padding: 10px 20px;
+            }
+            
+            .admin-actions-bar {
+                padding: 15px;
+            }
+            
+            .delete-folder-btn {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Admin Panel -->
+    <div class="admin-panel">
+        <button class="admin-toggle" id="adminToggle" onclick="toggleAdmin()">
+            🔐 تفعيل وضع التعديل
+        </button>
+        
+        <div class="admin-controls" id="adminControls">
+            <button class="control-btn" onclick="exportData()">
+                📥 تصدير البيانات
+            </button>
+            <button class="control-btn warning" onclick="confirmDeleteAll()">
+                🗑️ حذف الكل
+            </button>
+            <button class="control-btn danger" onclick="logout()">
+                🚪 خروج
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" id="mainContainer">
+        <header>
+            <h1> فضايح الستريمرز</h1>
+            <h5>Made by : 7amza4Real </h5>
+            <p class="subtitle"></p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 ابحث عن استريمر..." onkeyup="searchStreamers()">
+            </div>
+        </header>
+
+        <!-- Stats Bar (Admin Only) -->
+        <div class="stats-bar" id="statsBar">
+            <div class="stat-item">
+                <span class="stat-number" id="totalStreamers">0</span>
+                <span class="stat-label">ستريمر</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalImages">0</span>
+                <span class="stat-label">صورة</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalSize">0</span>
+                <span class="stat-label">ميجا</span>
+            </div>
+        </div>
+
+        <div class="streamers-grid" id="streamersGrid"></div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-state-icon">📂</div>
+            <h3>لا يوجد ستريمرز بعد</h3>
+            <p>سيتم إضافة المحتوى قريباً</p>
+        </div>
+    </div>
+
+    <!-- Add Button (Admin Only) -->
+    <button class="fab" onclick="openAddModal()" title="إضافة استريمر جديد">+</button>
+
+    <!-- Streamer Gallery Modal -->
+    <div class="modal" id="streamerModal">
+        <div class="modal-header">
+            <div class="modal-title">
+                <img src="" alt="" class="modal-avatar" id="modalAvatar">
+                <span id="modalStreamerName">اسم الستريمر</span>
+            </div>
+            <button class="close-modal" onclick="closeStreamerModal()">×</button>
+        </div>
+        <div class="modal-content">
+            <!-- Admin Actions: Delete Folder -->
+            <div class="admin-actions-bar">
+                <button class="delete-folder-btn" onclick="confirmDeleteFolder()">
+                    🗑️ حذف الفولدر بالكامل
+                </button>
+                <div class="folder-warning">
+                    ⚠️ سيتم حذف الستريمر وكل الصور داخلها نهائياً!
+                </div>
+            </div>
+
+            <div class="viewer-notice">
+                <p>👁️ أنت في وضع المشاهدة فقط. للإضافة أو التعديل، فعّل وضع التعديل من الأعلى.</p>
+            </div>
+
+            <div class="upload-area" 
+                 onclick="document.getElementById('fileInput').click()"
+                 ondrop="dropHandler(event)" 
+                 ondragover="dragOverHandler(event)" 
+                 ondragleave="dragLeaveHandler(event)">
+                <h3>📤 اسحب الصور هنا</h3>
+                <p>أو اضغط لاختيار ملفات من جهازك</p>
+                <input type="file" id="fileInput" multiple accept="image/*" style="display: none;" onchange="handleFiles(this.files)">
+            </div>
+
+            <div class="images-grid" id="imagesGrid"></div>
+        </div>
+    </div>
+
+    <!-- Add Streamer Modal -->
+    <div class="form-modal" id="addModal">
+        <div class="form-container">
+            <h2>➕ إضافة فضيحه استريمر جديد</h2>
+            <form id="addStreamerForm" onsubmit="saveStreamer(event)">
+                <div class="form-group">
+                    <label>اسم الستريمر *</label>
+                    <input type="text" id="streamerName" required placeholder="مثال: Ninja">
+                </div>
+                <div class="form-group">
+                    <label>المنصة *</label>
+                    <select id="streamerPlatform" required>
+                        <option value="Twitch">Twitch</option>
+                        <option value="YouTube">YouTube Gaming</option>
+                        <option value="Facebook">Facebook Gaming</option>
+                        <option value="TikTok">TikTok Live</option>
+                        <option value="Kick">Kick</option>
+                        <option value="Trovo">Trovo</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>رابط الصورة الرمزية (اختياري)</label>
+                    <input type="url" id="streamerAvatar" placeholder="https://">
+                </div>
+                <div class="form-group">
+                    <label>رابط صورة الغلاف (اختياري)</label>
+                    <input type="url" id="streamerCover" placeholder="https://">
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="form-modal login-modal" id="loginModal">
+        <div class="form-container">
+            <div style="font-size: 4em; margin-bottom: 20px;">🔒</div>
+            <h2>تفعيل وضع التعديل</h2>
+            <p style="color: rgba(255,255,255,0.6); margin-bottom: 25px;">أدخل كلمة السر للتحكم في المحتوى</p>
+            <input type="password" 
+                   id="adminPassword" 
+                   class="login-input" 
+                   placeholder="••••••" 
+                   style="margin-bottom: 20px;"
+                   onkeypress="if(event.key==='Enter') verifyAdmin()">
+            <button class="btn btn-primary" onclick="verifyAdmin()" style="width: 100%;">دخول</button>
+            <div class="error-msg" id="loginError">❌ كلمة السر غير صحيحة</div>
+            <button class="btn btn-secondary" onclick="closeLoginModal()" style="margin-top: 15px; width: 100%;">إلغاء</button>
+        </div>
+    </div>
+
+    <!-- Delete Folder Confirmation Modal -->
+    <div class="form-modal delete-confirm-modal" id="deleteFolderModal">
+        <div class="form-container">
+            <div class="warning-icon">🗑️</div>
+            <h2>حذف الفولدر</h2>
+            <p style="color: rgba(255,255,255,0.8); margin-bottom: 20px;">
+                أنت على وشك حذف الفولدر: <strong id="folderNameToDelete" style="color: #ff6b6b;"></strong>
+            </p>
+            <div class="danger-text">
+                🔴 سيتم حذف الستريمر و <span id="folderImagesCount">0</span> صورة نهائياً!<br>
+                ⚠️ لا يمكن التراجع عن هذا الإجراء!
+            </div>
+            <div class="form-group" style="margin-top: 20px;">
+                <label>اكتب اسم الستريمر للتأكيد</label>
+                <input type="text" id="folderDeleteConfirm" placeholder="اكتب الاسم هنا" style="text-align: center;">
+            </div>
+            <div class="form-buttons">
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteFolderModal()">إلغاء</button>
+                <button type="button" class="btn btn-danger" onclick="executeDeleteFolder()" id="confirmFolderDeleteBtn" disabled>حذف الفولدر</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete All Confirmation Modal -->
+    <div class="form-modal delete-confirm-modal" id="deleteAllModal">
+        <div class="form-container">
+            <div class="warning-icon">⚠️</div>
+            <h2>تأكيد حذف الكل</h2>
+            <p style="color: rgba(255,255,255,0.8); margin-bottom: 20px;">
+                أنت على وشك حذف <strong>كل البيانات</strong> نهائياً!
+            </p>
+            <div class="danger-text">
+                🔴 سيتم حذف <span id="deleteCount">0</span> ستريمر و <span id="deleteImagesCount">0</span> صورة<br>
+                ⚠️ لا يمكن التراجع عن هذا الإجراء!
+            </div>
+            <div class="form-group" style="margin-top: 20px;">
+                <label>اكتب "DELETE" للتأكيد</label>
+                <input type="text" id="deleteConfirmInput" placeholder="DELETE" style="text-align: center; text-transform: uppercase;">
+            </div>
+            <div class="form-buttons">
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteAllModal()">إلغاء</button>
+                <button type="button" class="btn btn-danger" onclick="executeDeleteAll()" id="confirmDeleteBtn" disabled>حذف الكل نهائياً</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close">×</button>
+        <img src="" alt="" id="lightboxImg">
+    </div>
+
+    <script>
+        // Default Password - CHANGE THIS!
+        const ADMIN_PASSWORD = 'admin123';
+        
+        // State
+        let streamers = [];
+        let currentStreamerId = null;
+        let isAdminMode = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            renderStreamers();
+            updateStats();
+            
+            if (sessionStorage.getItem('adminMode') === 'true') {
+                enableAdminMode();
+            }
+            
+            // Setup folder delete confirmation input
+            document.getElementById('folderDeleteConfirm')?.addEventListener('input', function(e) {
+                const streamer = streamers.find(s => s.id === currentStreamerId);
+                const btn = document.getElementById('confirmFolderDeleteBtn');
+                if (streamer) {
+                    btn.disabled = e.target.value !== streamer.name;
+                }
+            });
+        });
+
+        // Data Management
+        function loadData() {
+            const encrypted = localStorage.getItem('streamersData');
+            if (encrypted) {
+                try {
+                    streamers = JSON.parse(atob(encrypted));
+                } catch (e) {
+                    streamers = [];
+                }
+            }
+        }
+
+        function saveData() {
+            const encrypted = btoa(JSON.stringify(streamers));
+            localStorage.setItem('streamersData', encrypted);
+            updateStats();
+        }
+
+        function updateStats() {
+            const totalStreamers = streamers.length;
+            const totalImages = streamers.reduce((sum, s) => sum + (s.images?.length || 0), 0);
+            const dataString = JSON.stringify(streamers);
+            const sizeInMB = (dataString.length * 2) / (1024 * 1024);
+            
+            document.getElementById('totalStreamers').textContent = totalStreamers;
+            document.getElementById('totalImages').textContent = totalImages;
+            document.getElementById('totalSize').textContent = sizeInMB.toFixed(1);
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify(streamers, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `streamers-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            alert('✅ تم تصدير البيانات بنجاح!');
+        }
+
+        // Admin Mode
+        function toggleAdmin() {
+            if (isAdminMode) {
+                disableAdminMode();
+            } else {
+                document.getElementById('loginModal').classList.add('active');
+                document.getElementById('adminPassword').focus();
+            }
+        }
+
+        function verifyAdmin() {
+            const input = document.getElementById('adminPassword').value;
+            
+            if (input === ADMIN_PASSWORD) {
+                enableAdminMode();
+                closeLoginModal();
+                document.getElementById('adminPassword').value = '';
+            } else {
+                const error = document.getElementById('loginError');
+                error.classList.add('show');
+                setTimeout(() => error.classList.remove('show'), 3000);
+            }
+        }
+
+        function enableAdminMode() {
+            isAdminMode = true;
+            sessionStorage.setItem('adminMode', 'true');
+            document.body.classList.add('admin-mode');
+            
+            const btn = document.getElementById('adminToggle');
+            btn.innerHTML = '🔓 وضع التعديل مفعل';
+            btn.classList.add('active');
+            
+            renderStreamers();
+        }
+
+        function disableAdminMode() {
+            isAdminMode = false;
+            sessionStorage.removeItem('adminMode');
+            document.body.classList.remove('admin-mode');
+            
+            const btn = document.getElementById('adminToggle');
+            btn.innerHTML = '🔐 تفعيل وضع التعديل';
+            btn.classList.remove('active');
+            
+            renderStreamers();
+            closeStreamerModal();
+        }
+
+        function logout() {
+            disableAdminMode();
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        // Delete Folder from Modal
+        function confirmDeleteFolder() {
+            const streamer = streamers.find(s => s.id === currentStreamerId);
+            if (!streamer) return;
+            
+            document.getElementById('folderNameToDelete').textContent = streamer.name;
+            document.getElementById('folderImagesCount').textContent = streamer.images?.length || 0;
+            document.getElementById('folderDeleteConfirm').value = '';
+            document.getElementById('confirmFolderDeleteBtn').disabled = true;
+            
+            document.getElementById('deleteFolderModal').classList.add('active');
+        }
+
+        function closeDeleteFolderModal() {
+            document.getElementById('deleteFolderModal').classList.remove('active');
+        }
+
+        function executeDeleteFolder() {
+            const streamer = streamers.find(s => s.id === currentStreamerId);
+            if (!streamer) return;
+            
+            const confirmInput = document.getElementById('folderDeleteConfirm').value;
+            if (confirmInput !== streamer.name) return;
+            
+            // Delete the streamer
+            streamers = streamers.filter(s => s.id !== currentStreamerId);
+            saveData();
+            
+            closeDeleteFolderModal();
+            closeStreamerModal();
+            renderStreamers();
+            
+            alert(`🗑️ تم حذف "${streamer.name}" وكل صوره بنجاح!`);
+        }
+
+        // Delete All
+        function confirmDeleteAll() {
+            const totalStreamers = streamers.length;
+            const totalImages = streamers.reduce((sum, s) => sum + (s.images?.length || 0), 0);
+            
+            if (totalStreamers === 0) {
+                alert('❌ لا يوجد بيانات لحذفها!');
+                return;
+            }
+            
+            document.getElementById('deleteCount').textContent = totalStreamers;
+            document.getElementById('deleteImagesCount').textContent = totalImages;
+            document.getElementById('deleteConfirmInput').value = '';
+            document.getElementById('confirmDeleteBtn').disabled = true;
+            
+            document.getElementById('deleteAllModal').classList.add('active');
+        }
+
+        function closeDeleteAllModal() {
+            document.getElementById('deleteAllModal').classList.remove('active');
+        }
+
+        document.getElementById('deleteConfirmInput')?.addEventListener('input', function(e) {
+            const btn = document.getElementById('confirmDeleteBtn');
+            btn.disabled = e.target.value !== 'DELETE';
+        });
+
+        function executeDeleteAll() {
+            if (document.getElementById('deleteConfirmInput').value !== 'DELETE') return;
+            
+            streamers = [];
+            localStorage.removeItem('streamersData');
+            
+            renderStreamers();
+            updateStats();
+            closeDeleteAllModal();
+            closeStreamerModal();
+            
+            alert('🗑️ تم حذف جميع البيانات بنجاح!');
+        }
+
+        // Render Streamers
+        function renderStreamers() {
+            const grid = document.getElementById('streamersGrid');
+            const emptyState = document.getElementById('emptyState');
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+            const filtered = streamers.filter(s => 
+                s.name.toLowerCase().includes(searchTerm) ||
+                s.platform.toLowerCase().includes(searchTerm)
+            );
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            grid.innerHTML = filtered.map((streamer, index) => `
+                <div class="streamer-card" onclick="openStreamerModal('${streamer.id}')" style="animation-delay: ${index * 0.1}s">
+                    <div class="admin-badge-card">ADMIN</div>
+                    <button class="delete-streamer-btn" onclick="deleteStreamerFromCard(event, '${streamer.id}')" title="حذف الستريمر">🗑️</button>
+                    
+                    <div class="streamer-cover">
+                        <img src="${streamer.cover || 'https://via.placeholder.com/400x200/667eea/ffffff?text=Stream'}" 
+                             alt="${streamer.name}" 
+                             onerror="this.src='https://via.placeholder.com/400x200/667eea/ffffff?text=Stream'">
+                    </div>
+                    <div class="streamer-avatar">
+                        <img src="${streamer.avatar || 'https://via.placeholder.com/80/4ecdc4/ffffff?text=' + streamer.name.charAt(0)}" 
+                             alt="" 
+                             onerror="this.src='https://via.placeholder.com/80/4ecdc4/ffffff?text=S'">
+                    </div>
+                    <div class="streamer-info">
+                        <div class="streamer-name">${streamer.name}</div>
+                        <div class="streamer-platform">${streamer.platform}</div>
+                        <span class="image-count">📷 ${streamer.images?.length || 0} صورة</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchStreamers() {
+            renderStreamers();
+        }
+
+        function deleteStreamerFromCard(e, id) {
+            e.stopPropagation();
+            const streamer = streamers.find(s => s.id === id);
+            if (!streamer) return;
+            
+            if (!confirm(`⚠️ هل أنت متأكد من حذف "${streamer.name}" وكل صوره؟`)) return;
+            
+            streamers = streamers.filter(s => s.id !== id);
+            saveData();
+            renderStreamers();
+        }
+
+        // Add Streamer
+        function openAddModal() {
+            document.getElementById('addModal').classList.add('active');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.remove('active');
+            document.getElementById('addStreamerForm').reset();
+        }
+
+        function saveStreamer(e) {
+            e.preventDefault();
+            
+            const newStreamer = {
+                id: Date.now().toString(),
+                name: document.getElementById('streamerName').value,
+                platform: document.getElementById('streamerPlatform').value,
+                avatar: document.getElementById('streamerAvatar').value,
+                cover: document.getElementById('streamerCover').value,
+                images: [],
+                createdAt: new Date().toISOString()
+            };
+
+            streamers.push(newStreamer);
+            saveData();
+            
+            closeAddModal();
+            renderStreamers();
+        }
+
+        // Gallery Modal
+        function openStreamerModal(id) {
+            currentStreamerId = id;
+            const streamer = streamers.find(s => s.id === id);
+            if (!streamer) return;
+
+            document.getElementById('modalStreamerName').textContent = streamer.name;
+            document.getElementById('modalAvatar').src = streamer.avatar || 'https://via.placeholder.com/50';
+            
+            renderImages(streamer);
+            document.getElementById('streamerModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeStreamerModal() {
+            document.getElementById('streamerModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            currentStreamerId = null;
+        }
+
+        function renderImages(streamer) {
+            const grid = document.getElementById('imagesGrid');
+            
+            if (!streamer.images || streamer.images.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon">🖼️</div>
+                        <h3>لا توجد صور بعد</h3>
+                        <p>${isAdminMode ? 'اسحب الصور هنا لإضافتها' : 'سيتم إضافة الصور قريباً'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = streamer.images.map((img, index) => `
+                <div class="image-item" onclick="openLightbox('${img}')">
+                    <img src="${img}" alt="صورة ${index + 1}">
+                    <div class="image-actions">
+                        <div style="display: flex; justify-content: space-between; width: 100%;">
+                            <button class="image-btn" onclick="downloadImage(event, '${img}', ${index})" title="تحميل">⬇️</button>
+                            <button class="image-btn delete" onclick="deleteImage(event, '${img}')" title="حذف">🗑️</button>
+                        </div>
+                        <div class="image-info">صورة ${index + 1} من ${streamer.images.length}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // File Upload
+        function handleFiles(files) {
+            if (!isAdminMode || !currentStreamerId) return;
+            
+            const streamer = streamers.find(s => s.id === currentStreamerId);
+            if (!streamer) return;
+
+            Array.from(files).forEach(file => {
+                if (file.size > 10 * 1024 * 1024) {
+                    alert(`❌ الملف كبير جداً (الحد: 10 ميجا)`);
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    if (!streamer.images) streamer.images = [];
+                    streamer.images.unshift(e.target.result);
+                    saveData();
+                    renderImages(streamer);
+                    renderStreamers();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function dropHandler(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            if (isAdminMode) handleFiles(e.dataTransfer.files);
+        }
+
+        function dragOverHandler(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+
+        function dragLeaveHandler(e) {
+            e.currentTarget.classList.remove('dragover');
+        }
+
+        // Image Actions
+        function deleteImage(e, imgSrc) {
+            e.stopPropagation();
+            if (!confirm('هل أنت متأكد من حذف هذه الصورة؟')) return;
+
+            const streamer = streamers.find(s => s.id === currentStreamerId);
+            if (!streamer) return;
+
+            streamer.images = streamer.images.filter(img => img !== imgSrc);
+            saveData();
+            renderImages(streamer);
+            renderStreamers();
+        }
+
+        function downloadImage(e, imgSrc, index) {
+            e.stopPropagation();
+            const a = document.createElement('a');
+            a.href = imgSrc;
+            a.download = `image-${index + 1}.jpg`;
+            a.click();
+        }
+
+        // Lightbox
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeStreamerModal();
+                closeAddModal();
+                closeLoginModal();
+                closeDeleteFolderModal();
+                closeDeleteAllModal();
+                closeLightbox();
+            }
+        });
+
+        // Close modals on outside click
+        document.querySelectorAll('.form-modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
